@@ -12,52 +12,38 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Manrope', sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text-white); padding-bottom: 50px; overflow-x: hidden; }
 
-  /* HEADER */
   .header { background: var(--header-bg); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
   .logo-container { display: flex; align-items: center; gap: 8px; text-decoration: none; }
   .logo-img { height: 45px; width: auto; object-fit: contain; }
   .logo-text { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -1px; }
   .logo-icon { font-size: 30px; line-height: 1; }
-  
   .header-buttons { display: flex; gap: 10px; }
   .btn-header { padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; color: #fff; }
   .btn-register { background: var(--primary-green); }
   .btn-login { background: var(--login-purple); }
-  
   .sub-header { background: #111; text-align: center; padding: 15px 10px; font-size: 18px; font-weight: 700; color: var(--text-gold); border-bottom: 1px solid #222; }
-
-  /* LIVE TICKER */
   .live-ticker { background: #000; border-bottom: 1px solid #222; padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 12px; color: #4ade80; font-weight: 600; }
   .live-ticker-content { display: inline-block; animation: ticker 25s linear infinite; }
   @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-
   .online-banner { background: #112217; color: #4ade80; text-align: center; padding: 8px; font-size: 12px; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 8px; border-bottom: 1px solid #1a3a25;}
   .online-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; animation: blink 1.5s infinite; }
   @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
-
   .top-header { text-align: center; padding: 30px 20px; background: url('https://images.unsplash.com/photo-1596838132731-3301c3fd4317?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80') center/cover; position: relative; }
   .top-header::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.8); }
   .top-header h2 { position: relative; font-family: 'Playfair Display', serif; font-size: 28px; color: var(--text-gold); margin-bottom: 10px; line-height: 1.1; }
   .top-header p { position: relative; font-size: 13px; color: #ccc; line-height: 1.4; text-transform: uppercase; }
-
   .wheel-section { padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
   .features-badges { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; width: 100%; justify-content: center; margin-bottom: 20px; }
   .badge { background: #112217; border: 1px solid #1a3a25; border-radius: 20px; padding: 10px 15px; font-size: 10px; color: var(--text-gold); text-transform: uppercase; white-space: nowrap; min-width: 120px; }
   .badge strong { display: block; font-size: 11px; color: #fff; margin-bottom: 3px; }
-
   .spin-btn { background: linear-gradient(180deg, #5ee88b 0%, #22c55e 100%); color: #000; border: none; padding: 16px 40px; border-radius: 30px; font-size: 18px; font-weight: 800; text-transform: uppercase; cursor: pointer; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4), inset 0 2px 0 rgba(255,255,255,0.4); width: 80%; max-width: 300px; }
   .spin-btn:active { transform: scale(0.98); }
-
   .wheel-wrapper { position: relative; width: 320px; height: 320px; margin: 0 auto; }
   .wheel-img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 40px rgba(245, 166, 35, 0.3); transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .pointer-img { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 50px; z-index: 10; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.8)); }
-
-  /* Trust Badges sotto la ruota (SVG) */
   .trust-badges-row { display: flex; justify-content: center; gap: 20px; margin-top: 30px; opacity: 0.8; }
   .trust-badge { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: #ccc; text-transform: uppercase; font-weight: 600; text-align: center; }
   .trust-badge svg { width: 28px; height: 28px; fill: var(--primary-green); margin-bottom: 6px; }
-
-  /* Recensioni (Scrolling orizzontale) */
   .reviews-section { padding: 40px 0; max-width: 100%; margin: 0 auto; overflow: hidden; }
   .reviews-section h2 { font-family: 'Playfair Display', serif; color: var(--text-gold); font-size: 24px; text-align: center; margin-bottom: 20px; }
   .reviews-carousel { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 20px; scrollbar-width: none; }
@@ -68,69 +54,50 @@
   .review-stars { color: var(--text-gold); font-size: 12px; margin-bottom: 8px; }
   .review-text { font-size: 13px; color: #aaa; line-height: 1.4; }
   .review-date { font-size: 10px; color: #555; margin-top: 8px; display: block; }
-
   .how-it-works { padding: 40px 20px; max-width: 500px; margin: 0 auto; }
   .how-it-works h2 { font-family: 'Playfair Display', serif; color: var(--text-gold); font-size: 26px; text-align: center; margin-bottom: 30px; font-style: italic; }
   .step { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
   .step-num { font-size: 50px; font-weight: 300; color: #333; line-height: 0.8; }
   .step-text { font-size: 14px; color: #bbb; line-height: 1.5; border-left: 1px solid #333; padding-left: 15px; padding-top: 5px; }
   .step-text span { color: #fff; font-weight: 600; }
-
   .section-title { text-align: center; font-size: 20px; font-weight: 700; margin: 40px 0 20px; }
   .grid-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; padding: 0 20px; max-width: 500px; margin: 0 auto; align-items: center; }
-  .grid-logos img { max-width: 100%; height: auto; max-height: 30px; object-fit: contain; } 
-
-  /* Nuova sezione FAQ */
+  .grid-logos img { max-width: 100%; height: auto; max-height: 30px; object-fit: contain; }
   .faq-section { padding: 40px 20px; max-width: 500px; margin: 0 auto; }
   .faq-section h2 { font-family: 'Playfair Display', serif; color: var(--text-gold); font-size: 24px; text-align: center; margin-bottom: 20px; }
   .faq-item { background: #111; border: 1px solid #222; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
   .faq-question { padding: 15px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
   .faq-answer { padding: 0 15px 15px; font-size: 13px; color: #aaa; line-height: 1.5; display: none; }
-  
-  /* Banner Garanzia (SVG) */
   .guarantee-banner { background: linear-gradient(90deg, #112217, #1a3a25); border: 1px solid var(--primary-green); border-radius: 12px; padding: 20px; margin: 0 20px 30px; display: flex; align-items: center; gap: 15px; max-width: 500px; margin-left: auto; margin-right: auto; }
   .guarantee-icon svg { width: 40px; height: 40px; fill: var(--primary-green); }
   .guarantee-text h4 { font-size: 16px; color: #fff; margin-bottom: 5px; }
   .guarantee-text p { font-size: 12px; color: #aaa; }
-
   .footer-legal { padding: 40px 20px; max-width: 600px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
   .footer-icons { display: flex; flex-direction: column; gap: 10px; }
   .footer-icons svg { width: 40px; height: 40px; fill: #fff; opacity: 0.6; }
   .footer-text { font-size: 10px; color: #666; line-height: 1.6; text-align: justify; }
-
-  /* POPUP NOTIFICA VINCITA */
   .win-notification { position: fixed; bottom: 20px; left: 20px; background: rgba(17, 34, 23, 0.95); border: 1px solid var(--primary-green); border-radius: 12px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); z-index: 1000; transform: translateX(-150%); transition: transform 0.5s ease-out; }
   .win-notification.show { transform: translateX(0); }
   .win-notification-img { display: flex; justify-content: center; align-items: center; }
   .win-notification-img svg { width: 28px; height: 28px; fill: var(--primary-green); }
   .win-notification-text { font-family: 'Montserrat', sans-serif; font-size: 12px; color: #fff; }
   .win-notification-text strong { color: var(--primary-green); display: block; margin-bottom: 2px; font-size: 13px; }
-
-  /* MODALI */
   .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 20px; }
   .modal-overlay.active { display: flex; }
   .modal-content { background: #111; width: 100%; max-width: 400px; border-radius: 16px; padding: 30px 20px; border: 1px solid #333; position: relative; text-align: center; margin: auto; z-index: 2;}
-  
   .modal-content h2 { color: var(--text-gold); font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 10px; }
   .modal-content p { color: #aaa; font-size: 13px; margin-bottom: 20px; }
-  
   .form-group { margin-bottom: 15px; text-align: left; }
   .form-group label { display: block; font-size: 11px; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .form-group input, .form-group select { width: 100%; padding: 14px; background: #000; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 15px; outline: none; }
   .form-group input:focus, .form-group select:focus { border-color: var(--primary-green); }
-  
   .btn { width: 100%; padding: 16px; background: var(--primary-green); color: #000; border: none; border-radius: 30px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
   .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; z-index: 10;}
-  
-  /* WIN MODAL (Schermata di Vittoria PROFESSIONALE) */
   .win-modal-content { background: linear-gradient(135deg, #0a0a0a, #112217); border: 2px solid var(--primary-green); box-shadow: 0 0 60px rgba(34, 197, 94, 0.3); position: relative; overflow: hidden; }
   .win-icon-container { position: relative; width: 100px; height: 100px; margin: 0 auto 20px; z-index: 2;}
   .win-icon-svg { width: 100%; height: 100%; fill: var(--primary-green); filter: drop-shadow(0 0 15px rgba(34,197,94,0.8)); animation: pulse-glow 2s infinite alternate; }
   @keyframes pulse-glow { from { filter: drop-shadow(0 0 10px rgba(34,197,94,0.5)); transform: scale(1); } to { filter: drop-shadow(0 0 25px rgba(34,197,94,1)); transform: scale(1.05); } }
-  
   .win-text { font-size: 48px; font-weight: 900; color: #fff; margin-bottom: 20px; text-shadow: 0 0 30px rgba(34,197,94,0.8), 0 0 10px rgba(34,197,94,1); font-family: 'Montserrat', sans-serif; position: relative; z-index: 2; letter-spacing: -1px;}
-  
-  /* CONFETTI */
   .confetti { position: absolute; width: 10px; height: 10px; background-color: #f00; opacity: 0; z-index: 1;}
   .c1 { background-color: #ff0055; left: 10%; animation: fall 2.5s linear infinite; }
   .c2 { background-color: #00d4ff; left: 30%; animation: fall 3s linear infinite 0.5s; }
@@ -140,45 +107,25 @@
   .c6 { background-color: #ff0055; left: 20%; animation: fall 2.1s linear infinite 1s; }
   .c7 { background-color: #f5a623; left: 80%; animation: fall 3.2s linear infinite 0.8s; }
   .c8 { background-color: #00d4ff; left: 60%; animation: fall 2.6s linear infinite 0.4s; }
-  
-  @keyframes fall {
-    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
-  }
-
-  /* CAMPI DEPOSITO - IMPORTO */
+  @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(400px) rotate(720deg); opacity: 0; } }
   .amount-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
   .amount-btn { background: #000; border: 1px solid #333; color: #fff; padding: 12px 5px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
   .amount-btn.active { border-color: var(--primary-green); background: #112217; color: var(--primary-green); }
-
   .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
   .pay-method { background: #000; border: 1px solid #333; border-radius: 8px; padding: 15px 5px; cursor: pointer; text-align: center; transition: 0.2s; }
   .pay-method.active { border-color: var(--primary-green); background: #112217; }
   .pay-method span { display: block; font-size: 11px; color: #ccc; font-weight: 600; margin-top: 5px; }
   .pay-method svg { width: 24px; height: 24px; fill: #fff; margin: 0 auto; }
   .pay-method.active svg { fill: var(--primary-green); }
-
   .method-content { display: none; }
   .method-content.active { display: block; text-align: left; }
-
   #stripe-element, #stripe-element-tax { margin-bottom: 15px; text-align: left; background: #fff; padding: 10px; border-radius: 8px; min-height: 100px; width: 100%;}
-
   .crypto-box { background: #fff; padding: 15px; border-radius: 8px; text-align: center; margin: 15px 0; }
   .crypto-box img { width: 150px; height: 150px; display: block; margin: 0 auto; }
   .crypto-box p { color: #000; font-size: 12px; font-weight: bold; word-break: break-all; margin-top: 10px; font-family: monospace; }
-  
   .bank-box { background: #000; border: 1px dashed #444; padding: 15px; border-radius: 8px; font-size: 13px; color: #ccc; line-height: 1.6; }
   .bank-box strong { color: #fff; }
-
-  /* ERRORE ROSSO (Stile Stripe) */
-  .stripe-error-msg {
-      color: #df1b41;
-      font-size: 13px;
-      font-weight: 500;
-      margin-top: 8px;
-      display: none;
-      text-align: left;
-  }
+  .stripe-error-msg { color: #df1b41; font-size: 13px; font-weight: 500; margin-top: 8px; display: none; text-align: left; }
 </style>
 </head>
 <body>
@@ -190,16 +137,13 @@
       <span class="logo-icon">🎄</span> Winnita
     </div>
   </a>
-  
   <div class="header-buttons">
     <button class="btn-header btn-register" onclick="openRegisterModal()">Registrati</button>
     <button class="btn-header btn-login" onclick="openLoginModal()">Accedi</button>
   </div>
 </div>
 
-<div class="sub-header">
-  Registrati per depositare e giocare a +200 giochi
-</div>
+<div class="sub-header">Registrati per depositare e giocare a +200 giochi</div>
 
 <div class="live-ticker">
   <div class="live-ticker-content" id="ticker-content">
@@ -222,14 +166,11 @@
     <div class="badge"><strong>PRELEVI ISTANTANEI</strong>RITIRA IN POCHI MINUTI</div>
     <div class="badge"><strong>GIRI GRATIS</strong>100% DELLE VINCITE TUE</div>
   </div>
-
   <button class="spin-btn" id="spin-btn" onclick="handlePlay()">GIRA ORA</button>
-
   <div class="wheel-wrapper">
     <img src="wheel.png" class="wheel-img" id="wheel" alt="Wheel" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Fortune_wheel_1.svg/1200px-Fortune_wheel_1.svg.png'">
     <img src="pointer.png" class="pointer-img" alt="Pointer" onerror="this.src='https://cdn-icons-png.flaticon.com/512/32/32367.png'">
   </div>
-
   <div class="trust-badges-row">
     <div class="trust-badge">
       <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
@@ -253,28 +194,14 @@
 
 <div class="how-it-works">
   <h2>COME FUNZIONA</h2>
-  <div class="step">
-    <div class="step-num">1</div>
-    <div class="step-text"><span>Registrati gratuitamente:</span> è facile e richiede solo pochi istanti.</div>
-  </div>
-  <div class="step">
-    <div class="step-num">2</div>
-    <div class="step-text"><span>Vai alla pagina dei depositi:</span> effettua un deposito. Il bonus viene assegnato subito.</div>
-  </div>
-  <div class="step">
-    <div class="step-num">3</div>
-    <div class="step-text"><span>Ricevi la tua ricompensa:</span> i giri gratuiti o il bonus sul deposito appariranno istantaneamente.</div>
-  </div>
+  <div class="step"><div class="step-num">1</div><div class="step-text"><span>Registrati gratuitamente:</span> è facile e richiede solo pochi istanti.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-text"><span>Vai alla pagina dei depositi:</span> effettua un deposito. Il bonus viene assegnato subito.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-text"><span>Ricevi la tua ricompensa:</span> i giri gratuiti o il bonus sul deposito appariranno istantaneamente.</div></div>
 </div>
 
 <div class="guarantee-banner">
-  <div class="guarantee-icon">
-    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-  </div>
-  <div class="guarantee-text">
-    <h4>Garanzia al 100%</h4>
-    <p>Oltre 50.000 giocatori soddisfatti. Pagamenti sicuri e prelievi garantiti in 24 ore.</p>
-  </div>
+  <div class="guarantee-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+  <div class="guarantee-text"><h4>Garanzia al 100%</h4><p>Oltre 50.000 giocatori soddisfatti. Pagamenti sicuri e prelievi garantiti in 24 ore.</p></div>
 </div>
 
 <h3 class="section-title">Metodi di pagamento</h3>
@@ -287,110 +214,54 @@
 
 <div class="faq-section">
   <h2>Domande Frequenti</h2>
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)">Quanto tempo ci vuole per ricevere la vincita? <span>+</span></div>
-    <div class="faq-answer">I prelievi vengono elaborati istantaneamente. A seconda del metodo di pagamento scelto, i fondi arrivano sul tuo conto entro 24 ore.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)">Perché devo fare un deposito per giocare? <span>+</span></div>
-    <div class="faq-answer">Il deposito serve come verifica del metodo di pagamento e per attivare l'account. L'intero importo verrà rimborsato insieme alla vincita.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)">È sicuro inserire i miei dati? <span>+</span></div>
-    <div class="faq-answer">Assolutamente sì. Utilizziamo la crittografia SSL a 256-bit e processiamo i pagamenti tramite gateway certificati PCI-DSS.</div>
-  </div>
+  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Quanto tempo ci vuole per ricevere la vincita? <span>+</span></div><div class="faq-answer">I prelievi vengono elaborati istantaneamente. A seconda del metodo di pagamento scelto, i fondi arrivano sul tuo conto entro 24 ore.</div></div>
+  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Perché devo fare un deposito per giocare? <span>+</span></div><div class="faq-answer">Il deposito serve come verifica del metodo di pagamento e per attivare l'account. L'intero importo verrà rimborsato insieme alla vincita.</div></div>
+  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">È sicuro inserire i miei dati? <span>+</span></div><div class="faq-answer">Assolutamente sì. Utilizziamo la crittografia SSL a 256-bit e processiamo i pagamenti tramite gateway certificati PCI-DSS.</div></div>
 </div>
 
 <div class="footer-legal">
-  <div class="footer-icons">
-    <svg viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="5"/>
-      <text x="50" y="65" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="#fff" text-anchor="middle">18+</text>
-    </svg>
-  </div>
-  <div class="footer-text">
-    Winnita.com is a brand and website owned and operated by GBL Solutions N.V., a company registered and established under the laws of Curacao. GBL Solutions N.V. is licensed and regulated by Antillephone N.V. (license no. 8048/JAZ2020-074). GBL Solutions N.V.'s registration number is 155090 and its registered address is Dr. Henri Fergusonweg 1, Curacao. Ramtinar Techconsult Limited is a subsidiary of GBL Solutions N.V., acting as a Payment Agent on behalf of GBL Solutions N.V., registered in Cyprus with registered address Atho, 6 1087, Nicosia, Cyprus and registration number HE 412602.
-  </div>
+  <div class="footer-icons"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="5"/><text x="50" y="65" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="#fff" text-anchor="middle">18+</text></svg></div>
+  <div class="footer-text">Winnita.com is a brand and website owned and operated by GBL Solutions N.V., a company registered and established under the laws of Curacao. GBL Solutions N.V. is licensed and regulated by Antillephone N.V. (license no. 8048/JAZ2020-074). GBL Solutions N.V.'s registration number is 155090 and its registered address is Dr. Henri Fergusonweg 1, Curacao. Ramtinar Techconsult Limited is a subsidiary of GBL Solutions N.V., acting as a Payment Agent on behalf of GBL Solutions N.V., registered in Cyprus with registered address Atho, 6 1087, Nicosia, Cyprus and registration number HE 412602.</div>
 </div>
 
-<!-- POPUP NOTIFICA VINCITA -->
 <div class="win-notification" id="win-notification">
-  <div class="win-notification-img" id="notify-icon">
-    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
-  </div>
-  <div class="win-notification-text">
-    <strong id="notify-name">Mario R.</strong>
-    <span id="notify-action">ha appena vinto 1.500€</span>
-  </div>
+  <div class="win-notification-img" id="notify-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+  <div class="win-notification-text"><strong id="notify-name">Mario R.</strong><span id="notify-action">ha appena vinto 1.500€</span></div>
 </div>
 
-<!-- MODALE REGISTRAZIONE -->
 <div class="modal-overlay" id="register-modal">
   <div class="modal-content">
     <button class="close-btn" onclick="closeModal('register-modal')">&times;</button>
     <h2>Registrati per Sbloccare</h2>
     <p>Hai vinto i giri gratis! Crea un account per riscattarli.</p>
-    <div class="form-group">
-      <label>Nome Completo</label>
-      <input type="text" id="reg-name" placeholder="Mario Rossi">
-    </div>
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" id="reg-email" placeholder="La tua email">
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="reg-pass" placeholder="Scegli una password">
-    </div>
-    <div class="form-group">
-      <label>Documento Fronte</label>
-      <input type="file" id="reg-doc-front" accept="image/*" required>
-    </div>
-    <div class="form-group">
-      <label>Documento Retro</label>
-      <input type="file" id="reg-doc-back" accept="image/*" required>
-    </div>
+    <div class="form-group"><label>Nome Completo</label><input type="text" id="reg-name" placeholder="Mario Rossi"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="La tua email"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Scegli una password"></div>
+    <div class="form-group"><label>Documento Fronte</label><input type="file" id="reg-doc-front" accept="image/*" required></div>
+    <div class="form-group"><label>Documento Retro</label><input type="file" id="reg-doc-back" accept="image/*" required></div>
     <button class="btn" onclick="registerUser()">Registrati e Vinci</button>
   </div>
 </div>
 
-<!-- MODALE LOGIN -->
 <div class="modal-overlay" id="login-modal">
   <div class="modal-content">
     <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
     <h2>Accedi</h2>
     <p>Inserisci le tue credenziali per continuare.</p>
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" id="login-email" placeholder="La tua email">
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="login-pass" placeholder="La tua password">
-    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="La tua email"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="La tua password"></div>
     <button class="btn" onclick="loginUser()">Accedi</button>
   </div>
 </div>
 
-<!-- MODALE VINCITA (CON CONFETTI E PAYMENT) -->
 <div class="modal-overlay" id="win-modal">
   <div class="modal-content win-modal-content">
-    <div class="confetti c1"></div>
-    <div class="confetti c2"></div>
-    <div class="confetti c3"></div>
-    <div class="confetti c4"></div>
-    <div class="confetti c5"></div>
-    <div class="confetti c6"></div>
-    <div class="confetti c7"></div>
-    <div class="confetti c8"></div>
-    
+    <div class="confetti c1"></div><div class="confetti c2"></div><div class="confetti c3"></div><div class="confetti c4"></div>
+    <div class="confetti c5"></div><div class="confetti c6"></div><div class="confetti c7"></div><div class="confetti c8"></div>
     <button class="close-btn" onclick="closeModal('win-modal')">&times;</button>
-    
-    <!-- Step 1: Vittoria -->
+
     <div id="step-win">
-      <div class="win-icon-container">
-        <svg class="win-icon-svg" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
-      </div>
+      <div class="win-icon-container"><svg class="win-icon-svg" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></div>
       <h2 style="font-size: 28px; color: #fff; margin-bottom: 5px;">CONGRATULAZIONI!</h2>
       <p style="color: #aaa; margin-bottom: 20px;">Hai vinto il premio massimo!</p>
       <div class="win-text" id="dynamic-win-amount">€ 12,000!</div>
@@ -398,12 +269,9 @@
       <button class="btn" onclick="showDepositStep()">Preleva Ora</button>
     </div>
 
-    <!-- Step 2: Deposito con Importi -->
     <div id="step-deposit" style="display: none; text-align: left;">
       <h2 style="text-align: center; color: var(--text-gold); font-size: 22px; margin-bottom: 5px;">Deposito di Verifica</h2>
       <p style="text-align: center; color: #aaa; font-size: 12px; margin-bottom: 20px;">Per sbloccare l'accredito, effettua un deposito.</p>
-      
-      <!-- IMPORTI CLICCABILI -->
       <div class="amount-selector">
         <button class="amount-btn active" onclick="selectAmount(50, this)">50 €</button>
         <button class="amount-btn" onclick="selectAmount(100, this)">100 €</button>
@@ -411,28 +279,22 @@
         <button class="amount-btn" onclick="selectAmount(500, this)">500 €</button>
         <button class="amount-btn" onclick="selectAmount(1000, this)">1000 €</button>
       </div>
-
       <div class="pay-methods">
         <div class="pay-method active" onclick="selectMethod('card', this)">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-          <span>Carta</span>
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span>Carta</span>
         </div>
         <div class="pay-method" onclick="selectMethod('crypto', this)">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-5.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM9.5 14.5c0 1.38-1.12 2.5-2.5 2.5S4.5 15.88 4.5 14.5 5.62 12 7 12s2.5 1.12 2.5 2.5z"/></svg>
-          <span>Crypto</span>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-5.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM9.5 14.5c0 1.38-1.12 2.5-2.5 2.5S4.5 15.88 4.5 14.5 5.62 12 7 12s2.5 1.12 2.5 2.5z"/></svg><span>Crypto</span>
         </div>
         <div class="pay-method" onclick="selectMethod('bank', this)">
-          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
-          <span>Bonifico</span>
+          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg><span>Bonifico</span>
         </div>
       </div>
-
       <div id="method-card" class="method-content active">
         <div id="stripe-element"></div>
         <div id="stripe-error" class="stripe-error-msg"></div>
         <button class="btn" id="pay-btn-card" onclick="payWithStripe()">Deposita e Preleva</button>
       </div>
-
       <div id="method-crypto" class="method-content">
         <div class="form-group" style="margin-bottom:10px;">
           <label>Seleziona Rete</label>
@@ -451,7 +313,6 @@
         <button class="btn" id="pay-btn-crypto" onclick="verificaPagamento('crypto')">Ho Effettuato il Pagamento</button>
         <div id="error-crypto" class="stripe-error-msg">Pagamento non ricevuto. Riprova o contatta l'assistenza.</div>
       </div>
-
       <div id="method-bank" class="method-content">
         <p style="text-align: center; font-size: 12px; color: #aaa; margin-bottom:10px;">Effettua un bonifico dell'importo scelto al seguente IBAN:</p>
         <div class="bank-box">
@@ -465,37 +326,29 @@
       </div>
     </div>
 
-    <!-- Step 3: Tassa di Prelievo -->
     <div id="step-tax" style="display: none; text-align: left;">
       <h2 style="text-align: center; color: var(--text-gold); font-size: 22px; margin-bottom: 5px;">Tassa di Prelievo</h2>
       <p style="text-align: center; color: #aaa; font-size: 12px; margin-bottom: 20px;">Per legge, è necessario pagare una tassa del 20% sulla vincita per poter ricevere i fondi.</p>
-      
       <div style="background: #000; border: 1px solid #333; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
         <p style="font-size: 12px; color: #888; margin-bottom: 5px;">Tassa da pagare</p>
         <h3 id="tax-amount-display" style="font-size: 28px; color: var(--primary-green); margin: 0;">€ 2,400</h3>
       </div>
-
       <div class="pay-methods">
         <div class="pay-method active" onclick="selectMethod('card-tax', this)">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-          <span>Carta</span>
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span>Carta</span>
         </div>
         <div class="pay-method" onclick="selectMethod('crypto-tax', this)">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-5.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM9.5 14.5c0 1.38-1.12 2.5-2.5 2.5S4.5 15.88 4.5 14.5 5.62 12 7 12s2.5 1.12 2.5 2.5z"/></svg>
-          <span>Crypto</span>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-5.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM9.5 14.5c0 1.38-1.12 2.5-2.5 2.5S4.5 15.88 4.5 14.5 5.62 12 7 12s2.5 1.12 2.5 2.5z"/></svg><span>Crypto</span>
         </div>
         <div class="pay-method" onclick="selectMethod('bank-tax', this)">
-          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
-          <span>Bonifico</span>
+          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg><span>Bonifico</span>
         </div>
       </div>
-
       <div id="method-card-tax" class="method-content active">
         <div id="stripe-element-tax"></div>
         <div id="stripe-error-tax" class="stripe-error-msg"></div>
         <button class="btn" id="pay-btn-card-tax" onclick="payWithStripeTax()">Paga Tassa e Preleva</button>
       </div>
-
       <div id="method-crypto-tax" class="method-content">
         <div class="form-group" style="margin-bottom:10px;">
           <label>Seleziona Rete</label>
@@ -514,7 +367,6 @@
         <button class="btn" id="pay-btn-crypto-tax" onclick="verificaPagamento('crypto-tax')">Ho Pagato la Tassa</button>
         <div id="error-crypto-tax" class="stripe-error-msg">Pagamento non ricevuto. Riprova o contatta l'assistenza.</div>
       </div>
-
       <div id="method-bank-tax" class="method-content">
         <p style="text-align: center; font-size: 12px; color: #aaa; margin-bottom:10px;">Effettua un bonifico per la tassa al seguente IBAN:</p>
         <div class="bank-box">
@@ -531,6 +383,9 @@
 </div>
 
 <script>
+  // ===== CONFIGURAZIONE =====
+  const STRIPE_PUBLIC_KEY = 'pk_live_51UhZBe6uFY92TOad0fkbMKk7w9GB8opOl3R7TTE1ROUb0MonVET9jFvZOWWRL7XFucbh2NsdlTQtsK6iKerqMtAC00MWSGgUjd';
+
   let stripeInstance = null;
   let elements = null;
   let elementsTax = null;
@@ -541,6 +396,11 @@
   let currentWinAmount = 12000;
   let currentTaxAmount = 2400;
 
+  // ===== UTILITY: URL assoluto per return_url =====
+  function getReturnUrl(page) {
+    return window.location.origin + '/' + page;
+  }
+
   setInterval(() => {
     const base = 1200;
     const random = Math.floor(Math.random() * 200);
@@ -549,39 +409,28 @@
 
   const notifyNames = ["Marco R.", "Giulia B.", "John D.", "Sarah W.", "Luca M.", "Emma S.", "Alessandro P."];
   const notifyActions = ["ha appena vinto €1.500", "ha prelevato €500", "just won €2.000", "withdrew €1.200", "ha vinto €800", "ha vinto €3.200", "withdrew €4.500"];
-  
   const svgIcons = [
     '<svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>',
     '<svg viewBox="0 0 24 24"><path d="M12 2L2 9l10 13 10-13L12 2zm0 2.5l5.5 4-5.5 7.2-5.5-7.2 5.5-4z"/></svg>',
     '<svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>'
   ];
-  
   function showNotification() {
     const name = notifyNames[Math.floor(Math.random() * notifyNames.length)];
     const action = notifyActions[Math.floor(Math.random() * notifyActions.length)];
     const icon = svgIcons[Math.floor(Math.random() * svgIcons.length)];
-    
     document.getElementById('notify-icon').innerHTML = icon;
     document.getElementById('notify-name').innerText = name;
     document.getElementById('notify-action').innerText = action;
-    
     const popup = document.getElementById('win-notification');
     popup.classList.add('show');
-    
     setTimeout(() => { popup.classList.remove('show'); }, 4000);
   }
-  
   setInterval(showNotification, 12000);
   setTimeout(showNotification, 3000);
 
   const names = ["Marco R.", "Giulia B.", "Luca M.", "Giovanni A.", "Alessia S.", "Paolo I.", "Sofia G.", "Alessandro P.", "Martina L.", "John D.", "Sarah W.", "Mike T.", "Emma S.", "David K.", "Jessica M.", "Jerry D."];
   const localAvatars = ["review1.jpg", "review2.jpg", "review3.jpg", "review4.jpg", "review5.jpg", "review6.jpg", "review7.jpg", "review8.jpg", "review9.jpg", "review10.jpg"];
-  const onlineAvatars = [
-    "https://i.pravatar.cc/150?img=11", "https://i.pravatar.cc/150?img=12", "https://i.pravatar.cc/150?img=13",
-    "https://i.pravatar.cc/150?img=14", "https://i.pravatar.cc/150?img=15", "https://i.pravatar.cc/150?img=16",
-    "https://i.pravatar.cc/150?img=17", "https://i.pravatar.cc/150?img=18", "https://i.pravatar.cc/150?img=19",
-    "https://i.pravatar.cc/150?img=20"
-  ];
+  const onlineAvatars = ["https://i.pravatar.cc/150?img=11", "https://i.pravatar.cc/150?img=12", "https://i.pravatar.cc/150?img=13", "https://i.pravatar.cc/150?img=14", "https://i.pravatar.cc/150?img=15", "https://i.pravatar.cc/150?img=16", "https://i.pravatar.cc/150?img=17", "https://i.pravatar.cc/150?img=18", "https://i.pravatar.cc/150?img=19", "https://i.pravatar.cc/150?img=20"];
   const times = ["4 mins ago", "7 mins ago", "16 mins ago", "3 months ago", "5 months ago", "1 month ago", "2 ore fa", "5 ore fa", "1 giorno fa", "3 ore fa", "8 ore fa", "2 giorni fa", "Just now", "10 mins ago"];
   const texts = [
     "Non ci credevo, ma ho vinto {amount} alla ruota! Il prelievo è arrivato sul mio conto in 2 ore. Pazzesco!",
@@ -595,32 +444,28 @@
     "Finally a casino that actually pays out. Made 3 withdrawals in a week and they all arrived.",
     "The wheel spins and you win instantly. Withdrew {amount} and already spent it! Thanks Winnita."
   ];
-
   function generateReviews() {
     const container = document.getElementById('reviews-container');
     container.innerHTML = '';
     const shuffledNames = [...names].sort(() => 0.5 - Math.random()).slice(0, 8);
     const shuffledTexts = [...texts].sort(() => 0.5 - Math.random()).slice(0, 8);
-    
-    for(let i=0; i<8; i++) {
-        const amount = Math.floor(Math.random() * (12000 - 2000 + 1) + 2000).toLocaleString('it-IT');
-        const text = shuffledTexts[i].replace('{amount}', `€${amount}`);
-        const name = shuffledNames[i];
-        const time = times[Math.floor(Math.random() * times.length)];
-        
-        const localImg = localAvatars[i % localAvatars.length];
-        const onlineImg = onlineAvatars[i % onlineAvatars.length];
-        const avatarTag = `<img src="${localImg}" class="review-avatar" alt="${name}" onerror="this.src='${onlineImg}'">`;
-
-        container.insertAdjacentHTML('beforeend', `
+    for (let i = 0; i < 8; i++) {
+      const amount = Math.floor(Math.random() * (12000 - 2000 + 1) + 2000).toLocaleString('it-IT');
+      const text = shuffledTexts[i].replace('{amount}', `€${amount}`);
+      const name = shuffledNames[i];
+      const time = times[Math.floor(Math.random() * times.length)];
+      const localImg = localAvatars[i % localAvatars.length];
+      const onlineImg = onlineAvatars[i % onlineAvatars.length];
+      const avatarTag = `<img src="${localImg}" class="review-avatar" alt="${name}" onerror="this.src='${onlineImg}'">`;
+      container.insertAdjacentHTML('beforeend', `
         <div class="review-card">
-            ${avatarTag}
-            <div class="review-content">
+          ${avatarTag}
+          <div class="review-content">
             <h4>${name}</h4>
             <div class="review-stars">★★★★★</div>
             <div class="review-text">"${text}"</div>
             <span class="review-date">${time}</span>
-            </div>
+          </div>
         </div>`);
     }
   }
@@ -633,25 +478,19 @@
   function handlePlay() {
     if (wheelSpun) return;
     wheelSpun = true;
-    
     const wheel = document.getElementById('wheel');
     const spinBtn = document.getElementById('spin-btn');
-    
     spinBtn.innerText = 'GIRANDO...';
     wheel.style.transform = 'rotate(1800deg)';
-    
     setTimeout(() => {
       currentWinAmount = Math.floor(Math.random() * (15000 - 4500 + 1) + 4500);
-      currentTaxAmount = Math.floor(currentWinAmount * 0.20); // Calcolo automatico 20%
-      
+      currentTaxAmount = Math.floor(currentWinAmount * 0.20);
       document.getElementById('dynamic-win-amount').innerText = `€ ${currentWinAmount.toLocaleString('it-IT')}!`;
       document.getElementById('tax-amount-display').innerText = `€ ${currentTaxAmount.toLocaleString('it-IT')}`;
-      
       document.getElementById('win-modal').classList.add('active');
       document.getElementById('step-win').style.display = 'block';
       document.getElementById('step-deposit').style.display = 'none';
       document.getElementById('step-tax').style.display = 'none';
-      
       spinBtn.innerText = 'HAI VINTO!';
     }, 4000);
   }
@@ -659,13 +498,13 @@
   function showDepositStep() {
     document.getElementById('step-win').style.display = 'none';
     document.getElementById('step-deposit').style.display = 'block';
-    setTimeout(() => { initStripe(); }, 500);
+    setTimeout(() => { initStripe(); }, 300);
   }
 
   function showTaxStep() {
     document.getElementById('step-deposit').style.display = 'none';
     document.getElementById('step-tax').style.display = 'block';
-    setTimeout(() => { initStripeTax(); }, 500);
+    setTimeout(() => { initStripeTax(); }, 300);
   }
 
   function selectAmount(amount, el) {
@@ -673,11 +512,10 @@
     document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('active'));
     el.classList.add('active');
     document.getElementById('pay-btn-card').innerText = `Deposita ${amount}€ e Preleva`;
-    
     if (stripeInstance) {
-        elements = null;
-        document.getElementById('stripe-element').innerHTML = '';
-        initStripe();
+      elements = null;
+      document.getElementById('stripe-element').innerHTML = '';
+      initStripe();
     }
   }
 
@@ -687,29 +525,25 @@
     const pass = document.getElementById('reg-pass').value;
     const docFront = document.getElementById('reg-doc-front').files[0];
     const docBack = document.getElementById('reg-doc-back').files[0];
-
-    if(!name || !email || !pass || !docFront || !docBack) {
+    if (!name || !email || !pass || !docFront || !docBack) {
       alert("Compila tutti i campi e carica entrambi i documenti.");
       return;
     }
-
     const formData = new FormData();
     formData.append('name', name);
     formData.append('email', email);
     formData.append('password', pass);
     formData.append('docFront', docFront);
     formData.append('docBack', docBack);
-
     try {
       await fetch('/api/register', { method: 'POST', body: formData });
       closeModal('register-modal');
       isUserLogged = true;
-      
       document.getElementById('win-modal').classList.add('active');
       document.getElementById('step-win').style.display = 'none';
       document.getElementById('step-deposit').style.display = 'block';
       setTimeout(() => { initStripe(); }, 500);
-    } catch(e) {
+    } catch (e) {
       alert("Errore di connessione.");
     }
   }
@@ -719,7 +553,6 @@
     if (!email) { alert("Inserisci l'email."); return; }
     closeModal('login-modal');
     isUserLogged = true;
-    
     document.getElementById('win-modal').classList.add('active');
     document.getElementById('step-win').style.display = 'none';
     document.getElementById('step-deposit').style.display = 'block';
@@ -728,108 +561,167 @@
 
   function selectMethod(method, el) {
     if (method === 'card' || method === 'crypto' || method === 'bank') {
-        document.querySelectorAll('#method-card, #method-crypto, #method-bank').forEach(m => m.classList.remove('active'));
-        document.querySelectorAll('#step-deposit .pay-method').forEach(m => m.classList.remove('active'));
-        el.classList.add('active');
-        document.getElementById('method-' + method).classList.add('active');
-        if(method === 'card') { initStripe(); }
+      document.querySelectorAll('#method-card, #method-crypto, #method-bank').forEach(m => m.classList.remove('active'));
+      document.querySelectorAll('#step-deposit .pay-method').forEach(m => m.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('method-' + method).classList.add('active');
+      if (method === 'card') { initStripe(); }
     } else if (method === 'card-tax' || method === 'crypto-tax' || method === 'bank-tax') {
-        const cleanMethod = method.replace('-tax', '');
-        document.querySelectorAll('#method-card-tax, #method-crypto-tax, #method-bank-tax').forEach(m => m.classList.remove('active'));
-        document.querySelectorAll('#step-tax .pay-method').forEach(m => m.classList.remove('active'));
-        el.classList.add('active');
-        document.getElementById('method-' + cleanMethod + '-tax').classList.add('active');
-        if(cleanMethod === 'card') { initStripeTax(); }
+      const cleanMethod = method.replace('-tax', '');
+      document.querySelectorAll('#method-card-tax, #method-crypto-tax, #method-bank-tax').forEach(m => m.classList.remove('active'));
+      document.querySelectorAll('#step-tax .pay-method').forEach(m => m.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('method-' + cleanMethod + '-tax').classList.add('active');
+      if (cleanMethod === 'card') { initStripeTax(); }
     }
+  }
+
+  // ===== STRIPE: inizializzazione sicura =====
+  function getStripe() {
+    if (!stripeInstance) {
+      if (typeof Stripe === 'undefined') {
+        console.error('[STRIPE] Libreria Stripe non caricata.');
+        return null;
+      }
+      stripeInstance = Stripe(STRIPE_PUBLIC_KEY);
+    }
+    return stripeInstance;
   }
 
   function initStripe() {
+    const s = getStripe();
+    if (!s) return;
+    // Pulisci sempre il container prima di rimontare
+    const container = document.getElementById('stripe-element');
     if (elements) {
-        elements = null;
-        document.getElementById('stripe-element').innerHTML = '';
+      try { elements.destroy(); } catch (e) {}
+      elements = null;
     }
-    if (!stripeInstance) {
-        stripeInstance = Stripe('pk_live_51UhZBe6uFY92TOad0fkbMKk7w9GB8opOl3R7TTE1ROUb0MonVET9jFvZOWWRL7XFucbh2NsdlTQtsK6iKerqMtAC00MWSGgUjd');
+    container.innerHTML = '';
+    try {
+      const options = { mode: 'payment', amount: Math.round(currentAmount * 100), currency: 'eur', appearance: { theme: 'night' } };
+      elements = s.elements(options);
+      const paymentElement = elements.create('payment');
+      paymentElement.mount('#stripe-element');
+    } catch (e) {
+      console.error('[STRIPE] Errore initStripe:', e);
     }
-    const options = { mode: 'payment', amount: currentAmount * 100, currency: 'eur', appearance: { theme: 'night' } };
-    elements = stripeInstance.elements(options);
-    const paymentElement = elements.create('payment');
-    paymentElement.mount('#stripe-element');
   }
 
   function initStripeTax() {
+    const s = getStripe();
+    if (!s) return;
+    const container = document.getElementById('stripe-element-tax');
     if (elementsTax) {
-        elementsTax = null;
-        document.getElementById('stripe-element-tax').innerHTML = '';
+      try { elementsTax.destroy(); } catch (e) {}
+      elementsTax = null;
     }
-    if (!stripeInstance) {
-        stripeInstance = Stripe('pk_live_51UhZBe6uFY92TOad0fkbMKk7w9GB8opOl3R7TTE1ROUb0MonVET9jFvZOWWRL7XFucbh2NsdlTQtsK6iKerqMtAC00MWSGgUjd');
+    container.innerHTML = '';
+    try {
+      const options = { mode: 'payment', amount: Math.round(currentTaxAmount * 100), currency: 'eur', appearance: { theme: 'night' } };
+      elementsTax = s.elements(options);
+      const paymentElement = elementsTax.create('payment');
+      paymentElement.mount('#stripe-element-tax');
+    } catch (e) {
+      console.error('[STRIPE] Errore initStripeTax:', e);
     }
-    const options = { mode: 'payment', amount: currentTaxAmount * 100, currency: 'eur', appearance: { theme: 'night' } };
-    elementsTax = stripeInstance.elements(options);
-    const paymentElement = elementsTax.create('payment');
-    paymentElement.mount('#stripe-element-tax');
   }
 
+  // ===== STRIPE: pagamento deposito =====
   async function payWithStripe() {
     const btn = document.getElementById('pay-btn-card');
     const errMsg = document.getElementById('stripe-error');
-    if(!stripeInstance) { errMsg.innerText = "Stripe non è pronto."; errMsg.style.display = 'block'; return; }
+    const s = getStripe();
+    if (!s) { errMsg.innerText = "Stripe non è pronto."; errMsg.style.display = 'block'; return; }
+    if (!elements) { errMsg.innerText = "Modulo di pagamento non pronto. Riprova."; errMsg.style.display = 'block'; return; }
     btn.innerText = 'Elaborazione...'; btn.disabled = true; errMsg.style.display = 'none';
 
     try {
-        const response = await fetch('/create-payment-intent', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ amount: currentAmount, currency: 'eur' })
-        });
-        const data = await response.json();
-        if (data.error) {
-            errMsg.innerText = data.error; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
-        }
-        const { error: stripeError } = await stripeInstance.confirmPayment({
-            elements, clientSecret: data.clientSecret,
-            confirmParams: { return_url: window.location.href }, redirect: 'if_required',
-        });
-        if (stripeError) {
-            errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
-        } else {
-            hasDeposited = true;
-            showTaxStep();
-        }
+      const response = await fetch('/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: currentAmount, currency: 'eur' })
+      });
+      let data;
+      try { data = await response.json(); }
+      catch (e) { throw new Error('Risposta server non valida'); }
+      if (!response.ok || data.error) {
+        errMsg.innerText = data.error || 'Errore dal server.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      if (!data.clientSecret) {
+        errMsg.innerText = 'clientSecret mancante.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+
+      const { error: stripeError, paymentIntent } = await s.confirmPayment({
+        elements: elements,
+        clientSecret: data.clientSecret,
+        confirmParams: { return_url: getReturnUrl('index.html') },
+        redirect: 'if_required',
+      });
+
+      if (stripeError) {
+        errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      if (paymentIntent && paymentIntent.status === 'succeeded') {
+        hasDeposited = true;
+        showTaxStep();
+      } else if (paymentIntent && paymentIntent.status === 'processing') {
+        errMsg.innerText = 'Pagamento in elaborazione. Attendi qualche secondo e riprova.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
+      } else {
+        errMsg.innerText = 'Pagamento non completato. Stato: ' + (paymentIntent ? paymentIntent.status : 'sconosciuto');
+        errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
+      }
     } catch (err) {
-        errMsg.innerText = 'Errore di connessione.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
+      console.error('[STRIPE] payWithStripe error:', err);
+      errMsg.innerText = 'Errore di connessione: ' + (err.message || 'riprova.'); errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
     }
   }
 
+  // ===== STRIPE: pagamento tassa =====
   async function payWithStripeTax() {
     const btn = document.getElementById('pay-btn-card-tax');
     const errMsg = document.getElementById('stripe-error-tax');
-    if(!stripeInstance) { errMsg.innerText = "Stripe non è pronto."; errMsg.style.display = 'block'; return; }
+    const s = getStripe();
+    if (!s) { errMsg.innerText = "Stripe non è pronto."; errMsg.style.display = 'block'; return; }
+    if (!elementsTax) { errMsg.innerText = "Modulo di pagamento non pronto. Riprova."; errMsg.style.display = 'block'; return; }
     btn.innerText = 'Elaborazione...'; btn.disabled = true; errMsg.style.display = 'none';
 
     try {
-        const response = await fetch('/create-payment-intent', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ amount: currentTaxAmount, currency: 'eur' })
-        });
-        const data = await response.json();
-        if (data.error) {
-            errMsg.innerText = data.error; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
-        }
-        const { error: stripeError } = await stripeInstance.confirmPayment({
-            elements: elementsTax, clientSecret: data.clientSecret,
-            confirmParams: { return_url: window.location.href }, redirect: 'if_required',
-        });
-        if (stripeError) {
-            errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
-        } else {
-            closeModal('win-modal');
-            window.location.href = 'dashboard.html';
-        }
+      const response = await fetch('/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: currentTaxAmount, currency: 'eur' })
+      });
+      let data;
+      try { data = await response.json(); }
+      catch (e) { throw new Error('Risposta server non valida'); }
+      if (!response.ok || data.error) {
+        errMsg.innerText = data.error || 'Errore dal server.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      if (!data.clientSecret) {
+        errMsg.innerText = 'clientSecret mancante.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+
+      const { error: stripeError, paymentIntent } = await s.confirmPayment({
+        elements: elementsTax,
+        clientSecret: data.clientSecret,
+        confirmParams: { return_url: getReturnUrl('dashboard.html') },
+        redirect: 'if_required',
+      });
+
+      if (stripeError) {
+        errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      if (paymentIntent && (paymentIntent.status === 'succeeded' || paymentIntent.status === 'processing')) {
+        closeModal('win-modal');
+        window.location.href = 'dashboard.html';
+      } else {
+        errMsg.innerText = 'Pagamento non completato. Stato: ' + (paymentIntent ? paymentIntent.status : 'sconosciuto');
+        errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
+      }
     } catch (err) {
-        errMsg.innerText = 'Errore di connessione.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
+      console.error('[STRIPE] payWithStripeTax error:', err);
+      errMsg.innerText = 'Errore di connessione: ' + (err.message || 'riprova.'); errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false;
     }
   }
 
@@ -839,14 +731,12 @@
     bsc: { address: "0x2e7edD5154Be461bae0BD9F79473FC54B0eeEE59", label: "Binance (BEP20)" },
     sol: { address: "9GD63MUwf1SzLs59UFZCmA7NLABkYYWrx8PVG3CmXBMoy", label: "Solana (SOL)" }
   };
-
   function updateCryptoAddress() {
     const net = document.getElementById('crypto-network').value;
     const wallet = cryptoWallets[net];
     document.getElementById('crypto-address').innerText = wallet.address;
     document.getElementById('crypto-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${wallet.address}`;
   }
-
   function updateCryptoAddressTax() {
     const net = document.getElementById('crypto-network-tax').value;
     const wallet = cryptoWallets[net];
@@ -854,89 +744,59 @@
     document.getElementById('crypto-qr-tax').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${wallet.address}`;
   }
 
-  // FUNZIONE DI VERIFICA PAGAMENTO (Integrata con Backend)
   async function verificaPagamento(method) {
-      let btn, errDiv, txType;
-      
-      if (method === 'crypto') {
-          btn = document.getElementById('pay-btn-crypto');
-          errDiv = document.getElementById('error-crypto');
-          txType = 'deposit';
-      } else if (method === 'bank') {
-          btn = document.getElementById('pay-btn-bank');
-          errDiv = document.getElementById('error-bank');
-          txType = 'deposit';
-      } else if (method === 'crypto-tax') {
-          btn = document.getElementById('pay-btn-crypto-tax');
-          errDiv = document.getElementById('error-crypto-tax');
-          txType = 'tax';
-      } else if (method === 'bank-tax') {
-          btn = document.getElementById('pay-btn-bank-tax');
-          errDiv = document.getElementById('error-bank-tax');
-          txType = 'tax';
-      }
+    let btn, errDiv, txType;
+    if (method === 'crypto') { btn = document.getElementById('pay-btn-crypto'); errDiv = document.getElementById('error-crypto'); txType = 'deposit'; }
+    else if (method === 'bank') { btn = document.getElementById('pay-btn-bank'); errDiv = document.getElementById('error-bank'); txType = 'deposit'; }
+    else if (method === 'crypto-tax') { btn = document.getElementById('pay-btn-crypto-tax'); errDiv = document.getElementById('error-crypto-tax'); txType = 'tax'; }
+    else if (method === 'bank-tax') { btn = document.getElementById('pay-btn-bank-tax'); errDiv = document.getElementById('error-bank-tax'); txType = 'tax'; }
 
-      btn.innerText = 'In attesa di conferma...'; btn.disabled = true; errDiv.style.display = 'none';
-      
-      try {
-          // 1. Chiedi al server di mandare la notifica a Telegram
-          const response = await fetch('/api/request-verification', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ 
-                  type: txType, 
-                  amount: txType === 'deposit' ? currentAmount : currentTaxAmount, 
-                  method: method.replace('-tax', '')
-              })
-          });
-          
-          const data = await response.json();
-          const txId = data.txId;
+    btn.innerText = 'In attesa di conferma...'; btn.disabled = true; errDiv.style.display = 'none';
 
-          // 2. Inizia a fare polling (controlla ogni 2 secondi)
-          const interval = setInterval(async () => {
-              const statusRes = await fetch(`/api/check-status/${txId}`);
-              const statusData = await statusRes.json();
+    try {
+      const response = await fetch('/api/request-verification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: txType,
+          amount: txType === 'deposit' ? currentAmount : currentTaxAmount,
+          method: method.replace('-tax', '')
+        })
+      });
+      const data = await response.json();
+      const txId = data.txId;
 
-              if (statusData.status === 'approved') {
-                  clearInterval(interval);
-                  btn.innerText = 'Pagamento Confermato!';
-                  
-                  // Se è un deposito, passa alla tassa
-                  if (txType === 'deposit') {
-                      showTaxStep();
-                  } else {
-                      // Se è la tassa, vai alla dashboard
-                      closeModal('win-modal');
-                      window.location.href = 'dashboard.html';
-                  }
-              } else if (statusData.status === 'rejected') {
-                  clearInterval(interval);
-                  errDiv.innerText = 'Pagamento rifiutato dal sistema. Riprova o contatta l\'assistenza.';
-                  errDiv.style.display = 'block';
-                  btn.innerText = method.includes('tax') ? 'Ho Pagato la Tassa' : 'Ho Effettuato il Pagamento';
-                  btn.disabled = false;
-              }
-          }, 2000);
-
-      } catch (error) {
-          errDiv.innerText = 'Errore di connessione. Riprova.';
-          errDiv.style.display = 'block';
-          btn.innerText = method.includes('tax') ? 'Ho Pagato la Tassa' : 'Ho Effettuato il Pagamento';
-          btn.disabled = false;
-      }
+      const interval = setInterval(async () => {
+        try {
+          const statusRes = await fetch(`/api/check-status/${txId}`);
+          const statusData = await statusRes.json();
+          if (statusData.status === 'approved') {
+            clearInterval(interval);
+            btn.innerText = 'Pagamento Confermato!';
+            if (txType === 'deposit') { showTaxStep(); }
+            else { closeModal('win-modal'); window.location.href = 'dashboard.html'; }
+          } else if (statusData.status === 'rejected') {
+            clearInterval(interval);
+            errDiv.innerText = 'Pagamento rifiutato dal sistema. Riprova o contatta l\'assistenza.';
+            errDiv.style.display = 'block';
+            btn.innerText = method.includes('tax') ? 'Ho Pagato la Tassa' : 'Ho Effettuato il Pagamento';
+            btn.disabled = false;
+          }
+        } catch (e) { console.error(e); }
+      }, 2000);
+    } catch (error) {
+      errDiv.innerText = 'Errore di connessione. Riprova.';
+      errDiv.style.display = 'block';
+      btn.innerText = method.includes('tax') ? 'Ho Pagato la Tassa' : 'Ho Effettuato il Pagamento';
+      btn.disabled = false;
+    }
   }
 
   function toggleFaq(element) {
     const answer = element.nextElementSibling;
     const icon = element.querySelector('span');
-    if (answer.style.display === 'block') {
-      answer.style.display = 'none';
-      icon.innerText = '+';
-    } else {
-      answer.style.display = 'block';
-      icon.innerText = '-';
-    }
+    if (answer.style.display === 'block') { answer.style.display = 'none'; icon.innerText = '+'; }
+    else { answer.style.display = 'block'; icon.innerText = '-'; }
   }
 </script>
 

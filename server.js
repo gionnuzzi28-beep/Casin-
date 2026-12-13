@@ -16,7 +16,7 @@ const upload = multer({ dest: 'uploads/' });
 const TG_TOKEN = '9037925738:AAEQJLGnJKAKNuEqGB9mLxai5dK3qBlXdFQ';
 const TG_CHAT_ID = '1311131640';
 // Inserisci qui il link di Cloudflare che ti è uscito
-const DOMAIN = 'https://teachers-spoken-centered-vegetation.trycloudflare.com'; 
+const DOMAIN = 'https://casin-wbtq.onrender.com/'; 
 
 const pendingTransactions = {};
 

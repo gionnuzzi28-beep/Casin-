@@ -1,11 +1,11 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const stripe = require('stripe')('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');
+
 const axios = require('axios');
 const multer = require('multer');
 const FormData = require('form-data');
-
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const app = express();
 app.use(express.json()); 
 app.use(express.static(__dirname));

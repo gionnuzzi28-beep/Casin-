@@ -11,7 +11,6 @@
   :root { --bg: #0a0a0a; --card-bg: #1a1a1a; --primary-green: #22c55e; --text-gold: #f5a623; --text-white: #fff; --login-purple: #6b5b95; --header-bg: #2a2a2a; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Manrope', sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text-white); padding-bottom: 50px; overflow-x: hidden; }
-
   .header { background: var(--header-bg); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
   .logo-container { display: flex; align-items: center; gap: 8px; text-decoration: none; }
   .logo-img { height: 45px; width: auto; object-fit: contain; }
@@ -396,7 +395,6 @@
   let currentWinAmount = 12000;
   let currentTaxAmount = 2400;
 
-  // ===== UTILITY: URL assoluto per return_url =====
   function getReturnUrl(page) {
     return window.location.origin + '/' + page;
   }
@@ -576,13 +574,10 @@
     }
   }
 
-  // ===== STRIPE: inizializzazione sicura =====
+  // ===== STRIPE =====
   function getStripe() {
     if (!stripeInstance) {
-      if (typeof Stripe === 'undefined') {
-        console.error('[STRIPE] Libreria Stripe non caricata.');
-        return null;
-      }
+      if (typeof Stripe === 'undefined') { console.error('[STRIPE] libreria non caricata'); return null; }
       stripeInstance = Stripe(STRIPE_PUBLIC_KEY);
     }
     return stripeInstance;
@@ -591,43 +586,30 @@
   function initStripe() {
     const s = getStripe();
     if (!s) return;
-    // Pulisci sempre il container prima di rimontare
-    const container = document.getElementById('stripe-element');
-    if (elements) {
-      try { elements.destroy(); } catch (e) {}
-      elements = null;
-    }
-    container.innerHTML = '';
+    if (elements) { try { elements.destroy(); } catch (e) {} elements = null; }
+    document.getElementById('stripe-element').innerHTML = '';
     try {
       const options = { mode: 'payment', amount: Math.round(currentAmount * 100), currency: 'eur', appearance: { theme: 'night' } };
       elements = s.elements(options);
       const paymentElement = elements.create('payment');
       paymentElement.mount('#stripe-element');
-    } catch (e) {
-      console.error('[STRIPE] Errore initStripe:', e);
-    }
+    } catch (e) { console.error('[STRIPE] initStripe:', e); }
   }
 
   function initStripeTax() {
     const s = getStripe();
     if (!s) return;
-    const container = document.getElementById('stripe-element-tax');
-    if (elementsTax) {
-      try { elementsTax.destroy(); } catch (e) {}
-      elementsTax = null;
-    }
-    container.innerHTML = '';
+    if (elementsTax) { try { elementsTax.destroy(); } catch (e) {} elementsTax = null; }
+    document.getElementById('stripe-element-tax').innerHTML = '';
     try {
       const options = { mode: 'payment', amount: Math.round(currentTaxAmount * 100), currency: 'eur', appearance: { theme: 'night' } };
       elementsTax = s.elements(options);
       const paymentElement = elementsTax.create('payment');
       paymentElement.mount('#stripe-element-tax');
-    } catch (e) {
-      console.error('[STRIPE] Errore initStripeTax:', e);
-    }
+    } catch (e) { console.error('[STRIPE] initStripeTax:', e); }
   }
 
-  // ===== STRIPE: pagamento deposito =====
+  // ===== PAGAMENTO DEPOSITO =====
   async function payWithStripe() {
     const btn = document.getElementById('pay-btn-card');
     const errMsg = document.getElementById('stripe-error');
@@ -637,28 +619,33 @@
     btn.innerText = 'Elaborazione...'; btn.disabled = true; errMsg.style.display = 'none';
 
     try {
+      // ✅ 1. Valida il modulo
+      const { error: submitError } = await elements.submit();
+      if (submitError) {
+        errMsg.innerText = submitError.message; errMsg.style.display = 'block';
+        btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      // ✅ 2. Crea il PaymentIntent
       const response = await fetch('/create-payment-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: currentAmount, currency: 'eur' })
       });
       let data;
-      try { data = await response.json(); }
-      catch (e) { throw new Error('Risposta server non valida'); }
+      try { data = await response.json(); } catch (e) { throw new Error('Risposta server non valida'); }
       if (!response.ok || data.error) {
         errMsg.innerText = data.error || 'Errore dal server.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }
       if (!data.clientSecret) {
         errMsg.innerText = 'clientSecret mancante.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }
-
+      // ✅ 3. Conferma il pagamento
       const { error: stripeError, paymentIntent } = await s.confirmPayment({
         elements: elements,
         clientSecret: data.clientSecret,
         confirmParams: { return_url: getReturnUrl('index.html') },
         redirect: 'if_required',
       });
-
       if (stripeError) {
         errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }
@@ -677,7 +664,7 @@
     }
   }
 
-  // ===== STRIPE: pagamento tassa =====
+  // ===== PAGAMENTO TASSA =====
   async function payWithStripeTax() {
     const btn = document.getElementById('pay-btn-card-tax');
     const errMsg = document.getElementById('stripe-error-tax');
@@ -687,28 +674,33 @@
     btn.innerText = 'Elaborazione...'; btn.disabled = true; errMsg.style.display = 'none';
 
     try {
+      // ✅ 1. Valida il modulo
+      const { error: submitError } = await elementsTax.submit();
+      if (submitError) {
+        errMsg.innerText = submitError.message; errMsg.style.display = 'block';
+        btn.innerText = 'Riprova'; btn.disabled = false; return;
+      }
+      // ✅ 2. Crea il PaymentIntent
       const response = await fetch('/create-payment-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: currentTaxAmount, currency: 'eur' })
       });
       let data;
-      try { data = await response.json(); }
-      catch (e) { throw new Error('Risposta server non valida'); }
+      try { data = await response.json(); } catch (e) { throw new Error('Risposta server non valida'); }
       if (!response.ok || data.error) {
         errMsg.innerText = data.error || 'Errore dal server.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }
       if (!data.clientSecret) {
         errMsg.innerText = 'clientSecret mancante.'; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }
-
+      // ✅ 3. Conferma il pagamento
       const { error: stripeError, paymentIntent } = await s.confirmPayment({
         elements: elementsTax,
         clientSecret: data.clientSecret,
         confirmParams: { return_url: getReturnUrl('dashboard.html') },
         redirect: 'if_required',
       });
-
       if (stripeError) {
         errMsg.innerText = stripeError.message; errMsg.style.display = 'block'; btn.innerText = 'Riprova'; btn.disabled = false; return;
       }

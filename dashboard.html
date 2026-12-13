@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Winnita - Casino Dashboard</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+  
+  :root { 
+    --bg: #1c1c24; 
+    --card-bg: #2a2a35; 
+    --primary-green: #22c55e; 
+    --text-gold: #f5a623; 
+    --text-white: #fff; 
+    --purple: #6b5b95;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Manrope', sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text-white); padding-bottom: 70px; }
+
+  /* HEADER DASHBOARD */
+  .header { background: #22222a; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #333; }
+  .logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -1px; }
+  .logo-icon { font-size: 28px; }
+  .header-buttons { display: flex; gap: 10px; }
+  .btn-header { padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; color: #fff; }
+  .btn-register { background: var(--primary-green); }
+  .btn-login { background: var(--purple); }
+
+  /* CATEGORIE */
+  .category-section { padding: 20px 15px 0; }
+  .category-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .category-title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .btn-all { background: #333; color: #fff; padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: bold; border: none; display: flex; align-items: center; gap: 5px; }
+  
+  /* CAROSELLO ORIZZONTALE */
+  .carousel { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+  .carousel::-webkit-scrollbar { display: none; }
+  
+  /* GIOCO CARD */
+  .game-card { flex: 0 0 140px; cursor: pointer; position: relative; }
+  .game-img { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; border: 1px solid #444; background: #000; }
+  .game-title { font-size: 12px; color: #ccc; margin-top: 8px; text-align: center; line-height: 1.2; font-weight: 600;}
+  
+  /* BADGE (TOP / NEW) */
+  .badge-top { position: absolute; top: 8px; left: 8px; background: #e74c3c; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 12px; text-transform: uppercase; }
+  .badge-new { position: absolute; top: 8px; right: 8px; background: #f1c40f; color: #000; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 12px; text-transform: uppercase; }
+  .badge-new-left { position: absolute; top: 8px; left: 8px; background: #f1c40f; color: #000; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 12px; text-transform: uppercase; }
+
+  /* TORNEO BANNER (Sfondo personalizzabile qui sotto) */
+  .tournament-banner { 
+    background: url('sfondo-torneo.jpg') center/cover; 
+    ...
+} 
+  }
+  .tournament-banner::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.7); }
+  .tournament-content { position: relative; z-index: 1; }
+  .tournament-content h2 { font-size: 20px; margin-bottom: 5px; color: #fff; text-transform: uppercase; }
+  .tournament-content p { color: var(--text-gold); font-size: 22px; font-weight: 800; margin-bottom: 15px; }
+  
+  .timer-box { background: rgba(107, 91, 149, 0.8); display: inline-block; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 15px; }
+  
+  .leaderboard { background: rgba(0,0,0,0.6); border-radius: 12px; padding: 15px; margin-top: 15px; }
+  .leader-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #333; font-size: 14px; align-items: center; }
+  .leader-row:last-child { border-bottom: none; }
+  .leader-pos { color: var(--text-gold); font-weight: bold; width: 40px; }
+  .leader-name { flex: 1; color: #aaa; }
+  .leader-points { width: 60px; text-align: right; font-weight: bold; }
+  .leader-prize { width: 50px; text-align: right; color: var(--text-gold); font-weight: bold; }
+  
+  .btn-play { background: var(--primary-green); color: #000; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; width: 100%; margin-top: 15px; cursor: pointer; text-transform: uppercase; }
+
+  /* BOTTOM NAV */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #22222a; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #333; z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #888; text-decoration: none; font-weight: 600; cursor: pointer; }
+  .nav-item.active { color: var(--primary-green); }
+  .nav-item svg { width: 24px; height: 24px; margin-bottom: 4px; fill: currentColor; }
+
+  /* MODALI GENERALI */
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+  .modal-overlay.active { display: flex; }
+  .modal-content { background: #111; width: 100%; max-width: 400px; border-radius: 16px; padding: 30px; border: 1px solid #333; position: relative; text-align: center; max-height: 90vh; overflow-y: auto;}
+  .modal-content h2 { color: var(--text-gold); font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 10px; }
+  .modal-content p { color: #aaa; font-size: 13px; margin-bottom: 20px; }
+  .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+
+  /* MODALE PROFILO */
+  .profile-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+  .profile-img-container { position: relative; cursor: pointer; }
+  .profile-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-green); }
+  .profile-edit-icon { position: absolute; bottom: 0; right: 0; background: var(--primary-green); border-radius: 50%; padding: 5px; width: 28px; height: 28px; display: flex; justify-content: center; align-items: center; }
+  .profile-info { text-align: left; background: #1c1c24; padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+  .profile-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #333; font-size: 14px; }
+  .profile-row:last-child { border-bottom: none; }
+  .profile-row span:first-child { color: #888; }
+  .profile-row span:last-child { color: #fff; font-weight: 600; }
+
+  /* CAMPI DEPOSITO */
+  .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .pay-method { background: #000; border: 1px solid #333; border-radius: 8px; padding: 15px 5px; cursor: pointer; text-align: center; transition: 0.2s; }
+  .pay-method.active { border-color: var(--primary-green); background: #112217; }
+  .pay-method span { display: block; font-size: 11px; color: #ccc; font-weight: 600; margin-top: 5px; }
+  .pay-method svg { width: 24px; height: 24px; fill: #fff; margin: 0 auto; }
+  .pay-method.active svg { fill: var(--primary-green); }
+  .method-content { display: none; }
+  .method-content.active { display: block; text-align: left; }
+  #stripe-element { margin-bottom: 15px; text-align: left; background: #fff; padding: 10px; border-radius: 8px; min-height: 100px; }
+  .crypto-box { background: #fff; padding: 15px; border-radius: 8px; text-align: center; margin: 15px 0; }
+  .crypto-box img { width: 150px; height: 150px; display: block; margin: 0 auto; }
+  .crypto-box p { color: #000; font-size: 12px; font-weight: bold; word-break: break-all; margin-top: 10px; font-family: monospace; }
+  .bank-box { background: #000; border: 1px dashed #444; padding: 15px; border-radius: 8px; font-size: 13px; color: #ccc; line-height: 1.6; text-align: left; }
+  .btn { width: 100%; padding: 16px; background: var(--primary-green); color: #000; border: none; border-radius: 30px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
+
+  /* COOKIE BANNER */
+  .cookie-banner { position: fixed; bottom: 70px; left: 15px; right: 15px; background: #2a2a35; border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; z-index: 90; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+  .cookie-banner p { font-size: 13px; color: #ccc; margin: 0; }
+  .cookie-banner button { background: var(--primary-green); color: #000; border: none; padding: 8px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <span class="logo-icon">🎄</span> Winnita
+  </div>
+  <div class="header-buttons">
+    <button class="btn-header btn-register" onclick="requireDeposit()">Deposita</button>
+    <button class="btn-header btn-login">Accedi</button>
+  </div>
+</div>
+
+<!-- SEZIONE NUOVO -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-title">💎 Nuovo</div>
+    <button class="btn-all">⊞ Tutto</button>
+  </div>
+  <div class="carousel">
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-top">TOP</span><span class="badge-new" style="right:auto; left:50px;">NEW</span>
+      <img src="slot-grand-hustle.jpg" class="game-img" alt="Grand Hustle" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Grand+Hustle'">
+      <div class="game-title">Grand Hustle</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-new-left">NEW</span>
+      <img src="slot-supercharged.jpg" class="game-img" alt="Supercharged" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Supercharged'">
+      <div class="game-title">4 Supercharged Clovers</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-new-left">NEW</span>
+      <img src="slot-zeus.jpg" class="game-img" alt="Zeus" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Zeus+Darkstorm'">
+      <div class="game-title">Zeus Darkstorm</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-new-left">NEW</span>
+      <img src="slot-buffalo.jpg" class="game-img" alt="Buffalo" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Buffalo+Blazing'">
+      <div class="game-title">Buffalo Blazing: Hold&Win</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-top">TOP</span>
+      <img src="slot-gates.jpg" class="game-img" alt="Gates of Olympus" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Gates+of+Olympus'">
+      <div class="game-title">Gates of Olympus</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-sweet-bonanza.jpg" class="game-img" alt="Sweet Bonanza" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Sweet+Bonanza'">
+      <div class="game-title">Sweet Bonanza</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEZIONE NATALE -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-title">❄️ Natale</div>
+    <button class="btn-all">⊞ Tutto</button>
+  </div>
+  <div class="carousel">
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-xmas-drop.jpg" class="game-img" alt="Xmas Drop" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Xmas+Drop'">
+      <div class="game-title">Xmas Drop</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-coin-dozer.jpg" class="game-img" alt="Coin Dozer" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Coin+Dozer'">
+      <div class="game-title">Coin Dozer: Christmas</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-jingle-bells.jpg" class="game-img" alt="Jingle Bells" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Jingle+Bells'">
+      <div class="game-title">Jingle Bells Power Reels</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-rainbow-xmas.jpg" class="game-img" alt="Rainbow Xmas" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Rainbow+Xmas'">
+      <div class="game-title">Rainbow Bonanza: Xmas</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-frozen.jpg" class="game-img" alt="Frozen" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Frozen'">
+      <div class="game-title">Frozen Party</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEZIONE POPOLARI -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-title">🔥 Popolari</div>
+    <button class="btn-all">⊞ Tutto</button>
+  </div>
+  <div class="carousel">
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-top">TOP</span>
+      <img src="slot-sugar-rush.jpg" class="game-img" alt="Sugar Rush" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Sugar+Rush'">
+      <div class="game-title">Sugar Rush</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-top">TOP</span>
+      <img src="slot-big-bass.jpg" class="game-img" alt="Big Bass" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Big+Bass'">
+      <div class="game-title">Big Bass Bonanza</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <span class="badge-top">TOP</span>
+      <img src="slot-wanted.jpg" class="game-img" alt="Wanted" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Wanted'">
+      <div class="game-title">Wanted Dead or Alive</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-book-of-dead.jpg" class="game-img" alt="Book of Dead" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Book+of+Dead'">
+      <div class="game-title">Book of Dead</div>
+    </div>
+    <div class="game-card" onclick="requireDeposit()">
+      <img src="slot-starburst.jpg" class="game-img" alt="Starburst" onerror="this.src='https://via.placeholder.com/140x140/333/fff?text=Starburst'">
+      <div class="game-title">Starburst</div>
+    </div>
+  </div>
+</div>
+
+<!-- TORNEI IN FONDO -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-title">🏆 Tornei</div>
+    <button class="btn-all">⊞ Tutto</button>
+  </div>
+</div>
+
+<div class="tournament-banner">
+  <div class="tournament-content">
+    <h2>CACCIA AI PREMI QUOTIDIANA</h2>
+    <p>300 € + 2.500 GG</p>
+    <div class="timer-box">📅 Finisce tra: 0d : 0h : 35m : 45s</div>
+    <div class="leaderboard">
+      <div class="leader-row">
+        <span class="leader-pos">1</span>
+        <span class="leader-name">Kaff***</span>
+        <span class="leader-points">18584</span>
+        <span class="leader-prize">70 €</span>
+      </div>
+      <div class="leader-row">
+        <span class="leader-pos">2</span>
+        <span class="leader-name">Fury***</span>
+        <span class="leader-points">11400</span>
+        <span class="leader-prize">50 €</span>
+      </div>
+      <div class="leader-row">
+        <span class="leader-pos">3</span>
+        <span class="leader-name">Bome***</span>
+        <span class="leader-points">8655</span>
+        <span class="leader-prize">30 €</span>
+      </div>
+    </div>
+    <button class="btn-play" onclick="requireDeposit()">Partecipa</button>
+  </div>
+</div>
+
+<!-- MODALE DEPOSITO -->
+<div class="modal-overlay" id="deposit-modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('deposit-modal')">&times;</button>
+    <h2>Deposita per Giocare</h2>
+    <p>Per accedere ai giochi, devi effettuare un deposito minimo di 50€.</p>
+    
+    <div class="pay-methods">
+      <div class="pay-method active" onclick="selectMethod('card', this)">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+        <span>Carta</span>
+      </div>
+      <div class="pay-method" onclick="selectMethod('crypto', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-5.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM9.5 14.5c0 1.38-1.12 2.5-2.5 2.5S4.5 15.88 4.5 14.5 5.62 12 7 12s2.5 1.12 2.5 2.5z"/></svg>
+        <span>Crypto</span>
+      </div>
+      <div class="pay-method" onclick="selectMethod('bank', this)">
+        <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
+        <span>Bonifico</span>
+      </div>
+    </div>
+
+    <div id="method-card" class="method-content active">
+      <div id="stripe-element"></div>
+      <div id="stripe-error" style="color: red; font-size: 12px; margin-bottom: 10px;"></div>
+      <button class="btn" id="pay-btn-card" onclick="payWithStripe()">Deposita 50€</button>
+    </div>
+    <div id="method-crypto" class="method-content">
+      <div class="form-group" style="text-align:left; margin-bottom:15px;">
+        <label style="font-size:11px; color:#888; text-transform:uppercase;">Seleziona Rete</label>
+        <select id="crypto-network" onchange="updateCryptoAddress()" style="width: 100%; padding: 14px; background: #000; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 15px; outline: none;">
+          <option value="btc">Bitcoin (BTC)</option>
+          <option value="eth">Ethereum (ERC20)</option>
+          <option value="bsc">Binance Smart Chain (BEP20)</option>
+          <option value="sol">Solana (SOL)</option>
+        </select>
+      </div>
+      <p style="text-align: center; font-size: 12px; color: #aaa;">Invia l'equivalente di 50€ all'indirizzo sottostante.</p>
+      <div class="crypto-box">
+        <img id="crypto-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh" alt="QR Wallet">
+        <p id="crypto-address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</p>
+      </div>
+      <button class="btn" onclick="submitCrypto()">Ho Effettuato il Pagamento</button>
+    </div>
+    <div id="method-bank" class="method-content">
+      <p style="text-align: center; font-size: 12px; color: #aaa;">Effettua un bonifico di 50€ al seguente IBAN:</p>
+      <div class="bank-box">
+        <strong>Intestatario:</strong> TechConsult Ltd<br>
+        <strong>IBAN:</strong> IT12 X 1234 5678 9012 3456 7890<br>
+        <strong>BIC/SWIFT:</strong> ABCDIT2BXXX<br>
+        <strong>Causale:</strong> Deposit #USER99
+      </div>
+      <button class="btn" style="margin-top: 15px;" onclick="submitBank()">Ho Effettuato il Bonifico</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE PROFILO UTENTE -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('profile-modal')">&times;</button>
+    <h2>Il Tuo Profilo</h2>
+    
+    <div class="profile-header">
+      <div class="profile-img-container" onclick="document.getElementById('profile-upload').click()">
+        <img src="https://via.placeholder.com/80x80/333/fff?text=User" id="profile-preview" class="profile-img">
+        <div class="profile-edit-icon">✎</div>
+        <input type="file" id="profile-upload" accept="image/*" style="display:none" onchange="previewImage(this)">
+      </div>
+      <p style="margin-top:10px; font-size:14px; color:#aaa;">Clicca l'immagine per cambiarla</p>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-row">
+        <span>Email</span>
+        <span id="profile-email">utente@esempio.com</span>
+      </div>
+      <div class="profile-row">
+        <span>Nome</span>
+        <span id="profile-name">Mario Rossi</span>
+      </div>
+      <div class="profile-row">
+        <span>Stato Account</span>
+        <span style="color:var(--primary-green)">Verificato</span>
+      </div>
+      <div class="profile-row">
+        <span>Saldo</span>
+        <span>0.00 €</span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="logout()" style="background:#e74c3c; color:#fff;">Logout</button>
+  </div>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookie-banner" style="display: none;">
+  <p><span style="font-size:20px; margin-right:5px;">🍪</span> Noi usiamo i Cookies</p>
+  <button onclick="acceptCookies()">Ok</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="dashboard.html" class="nav-item active">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    Home
+  </a>
+  <a href="#" class="nav-item">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    Slot
+  </a>
+  <a href="#" class="nav-item" onclick="openProfile()">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    Profilo
+  </a>
+</div>
+
+<script>
+  let stripeInstance = null;
+  let elements = null;
+
+  // Controllo Cookies al caricamento
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!localStorage.getItem('cookiesAccepted')) {
+      document.getElementById('cookie-banner').style.display = 'flex';
+    }
+    
+    // Carica i dati del profilo se salvati
+    const savedEmail = localStorage.getItem('userEmail');
+    const savedName = localStorage.getItem('userName');
+    if (savedEmail) document.getElementById('profile-email').innerText = savedEmail;
+    if (savedName) document.getElementById('profile-name').innerText = savedName;
+  });
+
+  function acceptCookies() {
+    localStorage.setItem('cookiesAccepted', 'true');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  function openProfile() {
+    document.getElementById('profile-modal').classList.add('active');
+  }
+
+  function previewImage(input) {
+    if (input.files && input.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById('profile-preview').src = e.target.result;
+        localStorage.setItem('userProfilePic', e.target.result);
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  // Carica la foto profilo salvata
+  const savedPic = localStorage.getItem('userProfilePic');
+  if (savedPic) document.getElementById('profile-preview').src = savedPic;
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = 'index.html';
+  }
+
+  function requireDeposit() {
+  // Se l'utente non ha depositato, mostra il modale
+  if (localStorage.getItem('hasDeposited') !== 'true') {
+      document.getElementById('deposit-modal').classList.add('active');
+      setTimeout(() => { initStripe(); }, 300);
+  } else {
+      // Se ha già depositato, puoi farlo giocare
+      alert("Accesso al gioco consentito! Buona fortuna.");
+      // window.location.href = 'gioco.html'; // Se hai una pagina di gioco
+  }
+}
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  function selectMethod(method, el) {
+    document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+    document.querySelectorAll('.method-content').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('method-' + method).classList.add('active');
+    if(method === 'card') { initStripe(); }
+  }
+
+  function initStripe() {
+    if (stripeInstance) return;
+    stripeInstance = Stripe('pk_live_51UhZBe6uFY92TOad0fkbMKk7w9GB8opOl3R7TTE1ROUb0MonVET9jFvZOWWRL7XFucbh2NsdlTQtsK6iKerqMtAC00MWSGgUjd');
+    const options = { mode: 'payment', amount: 5000, currency: 'eur', appearance: { theme: 'night' } };
+    elements = stripeInstance.elements(options);
+    const paymentElement = elements.create('payment');
+    paymentElement.mount('#stripe-element');
+  }
+
+  async function payWithStripe() {
+    const btn = document.getElementById('pay-btn-card');
+    const errMsg = document.getElementById('stripe-error');
+    if(!stripeInstance) { errMsg.innerText = "Stripe non è pronto."; return; }
+    btn.innerText = 'Elaborazione...'; btn.disabled = true; errMsg.innerText = '';
+
+    try {
+        const response = await fetch('/create-payment-intent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 50, currency: 'eur' })
+        });
+        const data = await response.json();
+        if (data.error) {
+            errMsg.innerText = data.error; btn.innerText = 'Riprova'; btn.disabled = false; return;
+        }
+        const { error: stripeError } = await stripeInstance.confirmPayment({
+            elements, clientSecret: data.clientSecret,
+            confirmParams: { return_url: window.location.href }, redirect: 'if_required',
+        });
+        if (stripeError) {
+            errMsg.innerText = stripeError.message; btn.innerText = 'Riprova'; btn.disabled = false;
+        } else {
+            localStorage.setItem('hasDeposited', 'true');
+            closeModal('deposit-modal');
+            alert("Deposito riuscito! Ora puoi giocare.");
+        }
+    } catch (err) {
+        errMsg.innerText = 'Errore.'; btn.innerText = 'Riprova'; btn.disabled = false;
+    }
+  }
+
+  const cryptoWallets = {
+    btc: { address: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", label: "Bitcoin (BTC)" },
+    eth: { address: "0x2e7edD5154Be461bae0BD9F79473FC54B0eeEE59", label: "Ethereum (ERC20)" },
+    bsc: { address: "0x2e7edD5154Be461bae0BD9F79473FC54B0eeEE59", label: "Binance (BEP20)" },
+    sol: { address: "9GD63MUwf1SzLs59UFZCmA7NLABkYYWrx8PVG3CmXBMoy", label: "Solana (SOL)" }
+  };
+
+  function updateCryptoAddress() {
+    const net = document.getElementById('crypto-network').value;
+    const wallet = cryptoWallets[net];
+    document.getElementById('crypto-address').innerText = wallet.address;
+    document.getElementById('crypto-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${wallet.address}`;
+  }
+
+  async function submitCrypto() {
+    const btn = event.target;
+    btn.innerText = 'Verifica in corso...'; btn.disabled = true;
+    try {
+      const network = document.getElementById('crypto-network').value;
+      await fetch('/api/deposit-crypto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'crypto', network: network, amount: 50 }) });
+      localStorage.setItem('hasDeposited', 'true');
+      closeModal('deposit-modal');
+      alert("Richiesta inviata!");
+    } catch(e) { alert("Errore."); btn.innerText = 'Ho Effettuato il Pagamento'; btn.disabled = false; }
+  }
+
+  async function submitBank() {
+    const btn = event.target;
+    btn.innerText = 'Verifica in corso...'; btn.disabled = true;
+    try {
+      await fetch('/api/deposit-bank', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'bank', amount: 50 }) });
+      localStorage.setItem('hasDeposited', 'true');
+      closeModal('deposit-modal');
+      alert("Richiesta inviata!");
+    } catch(e) { alert("Errore."); btn.innerText = 'Ho Effettuato il Bonifico'; btn.disabled = false; }
+  }
+</script>
+
+</body>
+</html>
